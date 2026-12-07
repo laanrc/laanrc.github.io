@@ -114,10 +114,6 @@ body {
   margin-bottom: 0;
 } */
 
-.grid:not(:last-child) {
-  /*margin-bottom: 9.6rem;*/
-}
-
 .grid--2-cols {
   grid-template-columns: 3fr 1fr;
 }

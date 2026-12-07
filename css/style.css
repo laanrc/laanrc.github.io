@@ -614,6 +614,41 @@
 }
 
 /**************************/
+/* REVIEWS */
+/**************************/
+
+.section-reviews {
+  padding: 6.4rem 0 9.6rem;
+  scroll-margin-top: 8rem;
+}
+
+.reviews-grid {
+  gap: 3.2rem;
+  grid-template-columns: 1.5fr 1fr 1fr;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  padding: 3.2rem;
+  background-color: #D9E8CF;
+  border-radius: 11px;
+  box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, 0.075);
+}
+
+.review-card blockquote {
+  font-style: italic;
+}
+
+.review-name {
+  margin-top: auto;
+  padding-top: 2.4rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #555;
+}
+
+/**************************/
 /* FOOTER */
 /**************************/
 
