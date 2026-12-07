@@ -1,95 +1,74 @@
 "use strict";
 
-///////////////////////////////////////////////////////////
-// Debug (optioneel)
-console.log("Script loaded");
-
-///////////////////////////////////////////////////////////
-// Set current year
-
-const yearEl = document.querySelector(".year");
-
-if (yearEl) {
-  const currentYear = new Date().getFullYear();
-  yearEl.textContent = currentYear;
+function setCurrentYear() {
+  const yearEl = document.querySelector(".year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
 }
 
-///////////////////////////////////////////////////////////
-// Mobile navigation
+function setupNavigation() {
+  const btnNavEl = document.querySelector(".btn-mobile-nav");
+  const headerEl = document.querySelector(".header");
 
-const btnNavEl = document.querySelector(".btn-mobile-nav");
-const headerEl = document.querySelector(".header");
+  if (btnNavEl && headerEl) {
+    btnNavEl.addEventListener("click", function () {
+      headerEl.classList.toggle("nav-open");
+    });
+  }
 
-if (btnNavEl && headerEl) {
-  btnNavEl.addEventListener("click", function () {
-    headerEl.classList.toggle("nav-open");
-  });
-}
+  document.querySelectorAll("a:link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      const href = link.getAttribute("href");
 
-///////////////////////////////////////////////////////////
-// Smooth scrolling
+      if (href && href.startsWith("#")) {
+        e.preventDefault();
 
-const allLinks = document.querySelectorAll("a:link");
-
-allLinks.forEach(function (link) {
-  link.addEventListener("click", function (e) {
-    const href = link.getAttribute("href");
-
-    // Alleen interne links (#)
-    if (href && href.startsWith("#")) {
-      e.preventDefault();
-
-      if (href === "#") {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
-      } else {
-        const sectionEl = document.querySelector(href);
-
-        if (sectionEl) {
-          sectionEl.scrollIntoView({
+        if (href === "#") {
+          window.scrollTo({
+            top: 0,
             behavior: "smooth",
           });
+        } else {
+          const sectionEl = document.querySelector(href);
+
+          if (sectionEl) {
+            sectionEl.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
         }
       }
-    }
 
-    // Sluit mobiel menu
-    if (link.classList.contains("main-nav-link")) {
-      headerEl?.classList.remove("nav-open");
-    }
-  });
-});
-
-///////////////////////////////////////////////////////////
-// Sticky navigation
-
-const sectionHeroEl = document.querySelector(".section-hero");
-
-if (sectionHeroEl) {
-  const obs = new IntersectionObserver(
-    function (entries) {
-      const ent = entries[0];
-
-      if (!ent.isIntersecting) {
-        document.body.classList.add("sticky");
-      } else {
-        document.body.classList.remove("sticky");
+      if (link.classList.contains("main-nav-link")) {
+        headerEl?.classList.remove("nav-open");
       }
-    },
-    {
-      root: null,
-      threshold: 0,
-      rootMargin: "-80px",
-    }
-  );
-
-  obs.observe(sectionHeroEl);
+    });
+  });
 }
 
-///////////////////////////////////////////////////////////
-// Fix flexbox gap (Safari)
+function setupStickyNavigation() {
+  const sectionHeroEl = document.querySelector(".section-hero");
+
+  if (sectionHeroEl) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        if (!entries[0].isIntersecting) {
+          document.body.classList.add("sticky");
+        } else {
+          document.body.classList.remove("sticky");
+        }
+      },
+      {
+        root: null,
+        threshold: 0,
+        rootMargin: "-80px",
+      }
+    );
+
+    observer.observe(sectionHeroEl);
+  }
+}
 
 function checkFlexGap() {
   const flex = document.createElement("div");
@@ -110,4 +89,7 @@ function checkFlexGap() {
   }
 }
 
+setCurrentYear();
+setupNavigation();
+setupStickyNavigation();
 checkFlexGap();
